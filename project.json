@@ -1,0 +1,25 @@
+{
+  "overview": "HerShield is an AI-powered empowerment app for girls, combining a real-time safety system, cycle & mood intelligence tracker, and private mental health journaling into one secure, mobile-first platform. Every feature is built with privacy-first design, end-to-end encryption, and AI personalization.",
+  "features": [
+    "Real-time location sharing with SOS emergency trigger and auto check-ins",
+    "Cycle tracking with AI-predicted energy levels and personalized daily recommendations",
+    "Mood logging with monthly calendar view and weekly insights",
+    "Private encrypted journal with AI emotion detection",
+    "Breathing exercises, affirmations, and grounding coping tools",
+    "Dark/light theme with persistent preferences",
+    "Trusted contacts and emergency contact management",
+    "Bottom tab navigation optimized for mobile"
+  ],
+  "category": "productivity",
+  "tags": [
+    "empowerment",
+    "safety",
+    "health",
+    "mental-health",
+    "women",
+    "ai",
+    "privacy",
+    "mobile"
+  ],
+  "last_updated": "2026-05-03T09:53:13.336Z"
+}

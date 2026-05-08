@@ -1,0 +1,171 @@
+type UserId = principal;
+type TrustedContact = 
+ record {
+   name: text;
+   phone: text;
+   userId: UserId;
+ };
+type Timestamp = int;
+type SosEventView = 
+ record {
+   id: nat;
+   location: opt LocationSnapshot;
+   resolved: bool;
+   triggeredAt: Timestamp;
+   userId: UserId;
+ };
+type SettingsView = 
+ record {
+   disguisedMode: bool;
+   id: UserId;
+   themePreference: text;
+ };
+type RiskZone = 
+ record {
+   centerLat: float64;
+   centerLng: float64;
+   id: nat;
+   name: text;
+   radiusMeters: float64;
+   riskLevel: RiskLevel;
+   userId: UserId;
+ };
+type RiskLevel = 
+ variant {
+   high;
+   low;
+   medium;
+ };
+type ProfileView = 
+ record {
+   emergencyContact: opt EmergencyContact;
+   id: UserId;
+   name: text;
+   trustedContacts: vec TrustedContact;
+ };
+type MoodLog = 
+ record {
+   date: Timestamp;
+   emotion: EmotionType;
+   id: nat;
+   note: opt text;
+   userId: UserId;
+ };
+type LocationSnapshot = 
+ record {
+   lat: float64;
+   lng: float64;
+   timestamp: Timestamp;
+ };
+type JournalEntryView = 
+ record {
+   bodyEncrypted: EncryptedBlob;
+   createdAt: Timestamp;
+   detectedEmotions: vec EmotionDetectionResult;
+   emotionTags: vec EmotionTag;
+   id: nat;
+   title: opt text;
+   userId: UserId;
+ };
+type EncryptedBlob = blob;
+type EmotionType = 
+ variant {
+   anxious;
+   calm;
+   energetic;
+   happy;
+   sad;
+ };
+type EmotionTag = text;
+type EmotionDetectionResult = 
+ record {
+   confidence: float64;
+   emotion: EmotionTag;
+ };
+type EmergencyContact = 
+ record {
+   name: text;
+   phone: text;
+   relationship: text;
+ };
+type CyclePhase = 
+ variant {
+   follicular;
+   luteal;
+   menstrual;
+   ovulatory;
+ };
+type CycleEntryView = 
+ record {
+   currentPhase: CyclePhase;
+   cycleLength: nat;
+   id: nat;
+   startDate: Timestamp;
+   userId: UserId;
+ };
+type CopingToolLog = 
+ record {
+   durationSeconds: nat;
+   id: nat;
+   toolType: text;
+   usedAt: Timestamp;
+   userId: UserId;
+ };
+type CheckInView = 
+ record {
+   id: nat;
+   location: opt LocationSnapshot;
+   scheduledAt: Timestamp;
+   status: CheckInStatus;
+   userId: UserId;
+ };
+type CheckInStatus = 
+ variant {
+   confirmed;
+   missed;
+   pending;
+ };
+service : {
+  addCycleEntry: (startDate: Timestamp, cycleLength: nat, currentPhase:
+   CyclePhase) -> (nat);
+  addJournalEntry: (title: opt text, bodyEncrypted: EncryptedBlob,
+   emotionTags: vec EmotionTag) -> (nat);
+  addLocationSnapshot: (lat: float64, lng: float64, timestamp: Timestamp) ->
+   ();
+  addMoodLog: (date: Timestamp, emotion: EmotionType, note: opt text) ->
+   (nat);
+  addRiskZone: (name: text, centerLat: float64, centerLng: float64,
+   radiusMeters: float64, riskLevel: RiskLevel) -> (nat);
+  addTrustedContact: (contact: TrustedContact) -> ();
+  confirmCheckIn: (checkInId: nat) -> (bool);
+  deleteJournalEntry: (entryId: nat) -> (bool);
+  getDailyPrediction: (date: Timestamp) -> (opt text) query;
+  getMyProfile: () -> (opt ProfileView);
+  getMySettings: () -> (opt SettingsView) query;
+  getPhaseRecommendation: (phase: CyclePhase) -> (opt text) query;
+  getRecentLocations: (limit: nat) -> (vec LocationSnapshot) query;
+  listCheckIns: () -> (vec CheckInView) query;
+  listCopingToolLogs: () -> (vec CopingToolLog) query;
+  listCycleEntries: () -> (vec CycleEntryView) query;
+  listJournalEntries: () -> (vec JournalEntryView) query;
+  listMoodLogs: () -> (vec MoodLog) query;
+  listRiskZones: () -> (vec RiskZone) query;
+  listSosEvents: () -> (vec SosEventView) query;
+  listTrustedContacts: () -> (vec TrustedContact) query;
+  logCopingTool: (toolType: text, durationSeconds: nat) -> (nat);
+  removeRiskZone: (zoneId: nat) -> (bool);
+  removeTrustedContact: (contactUserId: UserId) -> ();
+  resolveSos: (sosId: nat) -> (bool);
+  scheduleCheckIn: (scheduledAt: Timestamp, location:
+   opt LocationSnapshot) -> (nat);
+  storeDailyPrediction: (date: Timestamp, prediction: text) -> ();
+  storeDetectedEmotions: (entryId: nat, detectedEmotions:
+   vec EmotionDetectionResult) -> (bool);
+  storePhaseRecommendation: (phase: CyclePhase, suggestion: text) -> ();
+  triggerSos: (location: opt LocationSnapshot) -> (nat);
+  updateCyclePhase: (entryId: nat, newPhase: CyclePhase) -> (bool);
+  updateJournalEntry: (entryId: nat, bodyEncrypted: opt EncryptedBlob,
+   emotionTags: opt vec EmotionTag) -> (bool);
+  updateSettings: (themePreference: opt text, disguisedMode: opt bool) -> ();
+  upsertProfile: (name: text, emergencyContact: opt EmergencyContact) -> ();
+}

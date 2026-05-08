@@ -1,0 +1,187 @@
+// Version: 1.0.0
+type CheckInStatus__64312113 = {#confirmed; #missed; #pending};
+type CheckIn__1058475939 =
+  {
+    id : Nat;
+    location : ?LocationSnapshot__362136473;
+    scheduledAt : Timestamp__301639476;
+    var status : CheckInStatus__64312113;
+    userId : UserId__158757552
+  };
+type CopingToolLog__838130833 =
+  {
+    durationSeconds : Nat;
+    id : Nat;
+    toolType : Text;
+    usedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type CycleEntry__576385964 =
+  {
+    var currentPhase : CyclePhase__132266681;
+    cycleLength : Nat;
+    id : Nat;
+    startDate : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type CyclePhase__132266681 = {#follicular; #luteal; #menstrual; #ovulatory};
+type DailyPrediction__620709484 =
+  {
+    date : Timestamp__301639476;
+    prediction : Text;
+    userId : UserId__158757552
+  };
+type EmergencyContact__852075818 =
+  {name : Text; phone : Text; relationship : Text};
+type EmotionDetectionResult__674910209 =
+  {confidence : Float; emotion : EmotionTag__919139649};
+type EmotionTag__919139649 = Text;
+type EmotionType__259223485 = {#anxious; #calm; #energetic; #happy; #sad};
+type EncryptedBlob__232921968 = Blob;
+type JournalEntry__526826330 =
+  {
+    var bodyEncrypted : EncryptedBlob__232921968;
+    createdAt : Timestamp__301639476;
+    var detectedEmotions : [EmotionDetectionResult__674910209];
+    var emotionTags : [EmotionTag__919139649];
+    id : Nat;
+    title : ?Text;
+    userId : UserId__158757552
+  };
+type LocationSnapshot__362136473 =
+  {lat : Float; lng : Float; timestamp : Timestamp__301639476};
+type MoodLog__225718925 =
+  {
+    date : Timestamp__301639476;
+    emotion : EmotionType__259223485;
+    id : Nat;
+    note : ?Text;
+    userId : UserId__158757552
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type PhaseRecommendation__920295573 =
+  {
+    phase : CyclePhase__132266681;
+    suggestion : Text;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type Profile__901378260 =
+  {
+    var emergencyContact : ?EmergencyContact__852075818;
+    id : UserId__158757552;
+    var name : Text;
+    var trustedContacts : [TrustedContact__594325985]
+  };
+type RiskLevel__90618679 = {#high; #low; #medium};
+type RiskZone__81805162 =
+  {
+    centerLat : Float;
+    centerLng : Float;
+    id : Nat;
+    name : Text;
+    radiusMeters : Float;
+    riskLevel : RiskLevel__90618679;
+    userId : UserId__158757552
+  };
+type Settings__475672817 =
+  {
+    var disguisedMode : Bool;
+    id : UserId__158757552;
+    var themePreference : Text
+  };
+type SosEvent__439094279 =
+  {
+    id : Nat;
+    location : ?LocationSnapshot__362136473;
+    var resolved : Bool;
+    triggeredAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type Timestamp__301639476 = Int;
+type TrustedContact__594325985 =
+  {name : Text; phone : Text; userId : UserId__158757552};
+type UserId__158757552 = Principal;
+actor {
+  stable checkIns :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CheckIn__1058475939]];
+      var elementIndex : Nat__490723111
+    };
+  stable copingLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CopingToolLog__838130833]];
+      var elementIndex : Nat__490723111
+    };
+  stable cycleEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CycleEntry__576385964]];
+      var elementIndex : Nat__490723111
+    };
+  stable dailyPredictions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DailyPrediction__620709484]];
+      var elementIndex : Nat__490723111
+    };
+  stable journalEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?JournalEntry__526826330]];
+      var elementIndex : Nat__490723111
+    };
+  stable locationSnapshots :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks :
+        [var [var ?(UserId__158757552, LocationSnapshot__362136473)]];
+      var elementIndex : Nat__490723111
+    };
+  stable moodLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MoodLog__225718925]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextCheckInId : [var Nat];
+  stable nextCopingLogId : [var Nat];
+  stable nextCycleEntryId : [var Nat];
+  stable nextJournalId : [var Nat];
+  stable nextMoodLogId : [var Nat];
+  stable nextRiskZoneId : [var Nat];
+  stable nextSosId : [var Nat];
+  stable phaseRecommendations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PhaseRecommendation__920295573]];
+      var elementIndex : Nat__490723111
+    };
+  stable profiles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Profile__901378260]];
+      var elementIndex : Nat__490723111
+    };
+  stable riskZones :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?RiskZone__81805162]];
+      var elementIndex : Nat__490723111
+    };
+  stable settings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Settings__475672817]];
+      var elementIndex : Nat__490723111
+    };
+  stable sosEvents :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SosEvent__439094279]];
+      var elementIndex : Nat__490723111
+    }
+};
